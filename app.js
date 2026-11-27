@@ -177,7 +177,7 @@ const translations = {
     donationTitleAlipay: 'Alipay Donation',
     donationTitleWechat: 'WeChat Pay Donation',
     donationAltAlipay: 'Alipay donation QR code',
-    donationAltWechat: 'WeChat donation QR code',
+    donationAltWechat: 'WeChat Pay donation QR code',
     nextShellProbability: 'Next Shell Probability',
     remainingLabel: '{remaining} left',
     remainingDetail: 'Live {live} · Blank {blank}',
