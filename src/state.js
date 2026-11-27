@@ -215,3 +215,4 @@ export function createGame(live, blank) {
     slots: Array.from({ length: total }, () => 'unknown'),
   };
 }
+
