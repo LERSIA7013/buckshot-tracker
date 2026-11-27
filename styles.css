@@ -1348,7 +1348,7 @@ html[lang="en"] h2 {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -1371,7 +1371,7 @@ html[lang="en"] h2 {
   }
   to {
     opacity: 1;
-    transform: scale(0.97);
+    transform: translateY(0) scale(1);
   }
 }
 
