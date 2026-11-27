@@ -55,3 +55,11 @@ jobs:
           fi
           git commit -m "Add binary assets"
           git push
+      - name: Remove temporary workflow
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/import-binary-assets.yml
+          git commit -m "Remove temporary binary import workflow"
+          git push
