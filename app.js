@@ -1,12 +1,13 @@
 // 由IRATA开发
 import {
+  MAX_SHELLS,
   cloneGame,
   createGame,
   fireShell,
   getProbability,
   invertShell,
   revealShell,
-} from './src/state.js?v=1.0';
+} from './src/state.js?v=1.2';
 
 const elements = Object.fromEntries([
   'setup-view',
@@ -29,6 +30,8 @@ const elements = Object.fromEntries([
   'undo-button',
   'next-button',
   'remaining-label',
+  'remaining-live',
+  'remaining-blank',
   'live-percent',
   'blank-percent',
   'live-bar',
@@ -65,7 +68,7 @@ const translations = {
     gameTitle: '恶魔轮盘',
     languageSelector: '语言',
     loadAmmo: '装填弹药',
-    maxShells: '最多 8 发',
+    maxShells: `最多 ${MAX_SHELLS} 发`,
     live: '实弹',
     blank: '空包弹',
     notSelected: '未选择',
@@ -94,7 +97,7 @@ const translations = {
     donationAltAlipay: '支付宝赞赏码',
     donationAltWechat: '微信赞赏码',
     nextShellProbability: '下一发概率',
-    remainingLabel: '剩余 {remaining}',
+    remainingCaption: '剩余：',
     remainingDetail: '实弹 {live} · 空包弹 {blank}',
     shellSequence: '子弹顺序',
     slotsAria: '子弹顺序记录',
@@ -113,7 +116,7 @@ const translations = {
     completionMessage: '本把 {total}已全部记录。可撤销上一步，或进入下一把。',
     countButtonAria: '{type} {count}',
     countButtonTitle: '{count}',
-    unavailableTitle: '选择后总数会超过 8 发（另一类已选 {other}）',
+    unavailableTitle: `选择后总数会超过 ${MAX_SHELLS} 发（另一类已选 {other}）`,
     slotUnknown: '第 {number} 发，未知{suffix}',
     slotKnown: '第 {number} 发，{type}{suffix}',
     slotCurrentSuffix: '，当前待击发',
@@ -150,7 +153,7 @@ const translations = {
     gameTitle: 'Buckshot Roulette',
     languageSelector: 'Language',
     loadAmmo: 'Load Ammo',
-    maxShells: 'Up to 8 shells',
+    maxShells: `Up to ${MAX_SHELLS} shells`,
     live: 'Live',
     blank: 'Blank',
     notSelected: 'Not selected',
@@ -179,7 +182,7 @@ const translations = {
     donationAltAlipay: 'Alipay donation QR code',
     donationAltWechat: 'WeChat Pay donation QR code',
     nextShellProbability: 'Next Shell Probability',
-    remainingLabel: '{remaining} left',
+    remainingCaption: 'Left:',
     remainingDetail: 'Live {live} · Blank {blank}',
     shellSequence: 'Shell Sequence',
     slotsAria: 'Shell sequence record',
@@ -198,7 +201,7 @@ const translations = {
     completionMessage: 'All {total} recorded. Undo the last action or start the next round.',
     countButtonAria: '{type} {count}',
     countButtonTitle: '{count}',
-    unavailableTitle: 'Total would exceed 8 shells ({other} in the other category)',
+    unavailableTitle: `Total would exceed ${MAX_SHELLS} shells ({other} in the other category)`,
     slotUnknown: 'Shell {number}, unknown{suffix}',
     slotKnown: 'Shell {number}, {type}{suffix}',
     slotCurrentSuffix: ', current',
@@ -301,7 +304,7 @@ function renderSetup() {
   ]) {
     const buttons = [...container.querySelectorAll('button')];
     buttons.forEach((button, count) => {
-      const unavailable = count !== selected && total - (selected ?? 0) + count > 8;
+      const unavailable = count !== selected && total - (selected ?? 0) + count > MAX_SHELLS;
       button.disabled = unavailable;
       button.classList.toggle('selected', selected === count);
       button.setAttribute('aria-pressed', String(selected === count));
@@ -332,7 +335,7 @@ function renderSetup() {
     { opacity: 0.45, transform: 'translateY(2px)' },
     { opacity: 1, transform: 'translateY(0)' },
   ]);
-  elements['start-button'].disabled = liveCount === null || blankCount === null || total < 1 || total > 8;
+  elements['start-button'].disabled = liveCount === null || blankCount === null || total < 1 || total > MAX_SHELLS;
 }
 
 function renderSlots() {
@@ -379,16 +382,22 @@ function renderTracker(message = '') {
   const livePercent = probability ? Math.round(probability.live * 100) : null;
   const blankPercent = probability ? 100 - livePercent : null;
   const currentSlot = complete ? null : game.slots[game.currentIndex];
-  const remaining = game.total - game.currentIndex;
 
   elements['round-number'].textContent = String(round);
-  updateText(elements['remaining-label'], `${t('remainingLabel', { remaining: shellsText(remaining) })}\n${t('remainingDetail', {
+  elements['remaining-label'].setAttribute('aria-label', t('remainingDetail', {
     live: shellsText(game.remainingLive),
     blank: shellsText(game.remainingBlank),
-  })}`, [
+  }));
+  updateText(elements['remaining-live'], String(game.remainingLive), [
     { opacity: 0.55, transform: 'translateY(2px)' },
     { opacity: 1, transform: 'translateY(0)' },
   ]);
+  updateText(elements['remaining-blank'], String(game.remainingBlank), [
+    { opacity: 0.55, transform: 'translateY(2px)' },
+    { opacity: 1, transform: 'translateY(0)' },
+  ]);
+  elements['remaining-live'].closest('.remaining-type').classList.toggle('empty', game.remainingLive === 0);
+  elements['remaining-blank'].closest('.remaining-type').classList.toggle('empty', game.remainingBlank === 0);
   updateText(elements['live-percent'], livePercent === null ? '—' : `${livePercent}%`, [
     { transform: 'scale(1)' },
     { transform: 'scale(1.12)' },
@@ -474,7 +483,7 @@ function applyTransition(transition, message) {
 }
 
 function createCountButtons(container, type) {
-  for (let count = 0; count <= 8; count += 1) {
+  for (let count = 0; count <= MAX_SHELLS; count += 1) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = `count-button ${type}`;
