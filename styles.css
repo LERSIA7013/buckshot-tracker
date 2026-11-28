@@ -411,10 +411,59 @@ html[lang="en"] h2 {
 }
 
 .remaining-label {
-  max-width: 150px;
-  line-height: 1.45;
-  text-align: right;
-  white-space: pre-line;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 180px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.remaining-caption {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.remaining-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  transition: opacity 180ms ease, filter 180ms ease;
+}
+
+.remaining-type.empty {
+  opacity: 0.32;
+  filter: grayscale(0.65);
+}
+
+.remaining-type strong {
+  font-family: var(--font-display-en);
+  font-size: clamp(13px, 3.8vw, 16px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.remaining-type.live strong {
+  color: #e56a5b;
+}
+
+.remaining-type.blank strong {
+  color: #74a9c4;
+}
+
+.remaining-label .shell-icon {
+  width: 9px;
+  height: 21px;
+  flex-basis: 9px;
+  border-radius: 3px 3px 1px 1px;
+  transform: rotate(9deg) scale(0.82);
+}
+
+.remaining-label .shell-icon::before {
+  height: 5px;
 }
 
 .count-block + .count-block {
@@ -456,7 +505,7 @@ html[lang="en"] h2 {
 
 .count-options {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 5px;
 }
 
@@ -1163,7 +1212,7 @@ html[lang="en"] h2 {
 
 .position-grid {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 5px;
   margin-bottom: 18px;
 }
