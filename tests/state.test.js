@@ -14,9 +14,16 @@ test('creates one unknown slot per shell and keeps remaining counts', () => {
   assert.equal(game.currentInverted, false);
 });
 
-test('rejects a load with no shells or more than eight shells', () => {
-  assert.throws(() => createGame(0, 0), /between 1 and 8/);
-  assert.throws(() => createGame(5, 4), /between 1 and 8/);
+test('accepts a load with ten shells', () => {
+  const game = createGame(6, 4);
+
+  assert.equal(game.total, 10);
+  assert.equal(game.slots.length, 10);
+});
+
+test('rejects a load with no shells or more than ten shells', () => {
+  assert.throws(() => createGame(0, 0), /between 1 and 10/);
+  assert.throws(() => createGame(6, 5), /between 1 and 10/);
 });
 
 test('records a live shell, consumes it, and advances to the next slot', () => {
