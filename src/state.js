@@ -199,11 +199,13 @@ export function getProbability(game) {
   };
 }
 
+export const MAX_SHELLS = 10;
+
 export function createGame(live, blank) {
   const total = live + blank;
 
-  if (!Number.isInteger(live) || !Number.isInteger(blank) || live < 0 || blank < 0 || total < 1 || total > 8) {
-    throw new RangeError('Shell counts must add up to a number between 1 and 8.');
+  if (!Number.isInteger(live) || !Number.isInteger(blank) || live < 0 || blank < 0 || total < 1 || total > MAX_SHELLS) {
+    throw new RangeError(`Shell counts must add up to a number between 1 and ${MAX_SHELLS}.`);
   }
 
   return {
