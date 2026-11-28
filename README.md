@@ -1,203 +1,205 @@
 <div align="center">
 
-# 恶魔轮盘 · 子弹记录
+# Buckshot Roulette · Shell Tracker
 
-**Buckshot Roulette Shell Tracker**
+**Live Shell Tracking & Probability Prediction**
 
-[**在线体验**](https://emlp.yilata.cn/) · [**作者博客**](https://blog.yilata.cn/)
+English | [中文](./README-zh_CN.md)
 
-为《恶魔轮盘》玩家制作的手机端子弹记录与概率预测工具。
+[**Live Demo**](https://emlp.yilata.cn/) · [**Author's Blog**](https://blog.yilata.cn/)
+
+A mobile-first shell tracker and probability predictor for *Buckshot Roulette*.
 
 ![Vanilla JS](https://img.shields.io/badge/Vanilla-JS-d6b56f)
 ![Static Site](https://img.shields.io/badge/Static-Site-9b2f27)
 ![Mobile First](https://img.shields.io/badge/Mobile-First-477a97)
 ![No Backend](https://img.shields.io/badge/No-Backend-4b4436)
-![中文](https://img.shields.io/badge/语言-中文%20%2F%20English-c2a467)
+![Languages](https://img.shields.io/badge/Languages-English%20%2F%20中文-c2a467)
 
 </div>
 
 ---
 
-## 项目介绍
+## About
 
-这是一个纯静态、无后端的《恶魔轮盘》辅助记录网页。装填子弹后，按顺序记录本局实际打出的实弹或空包弹，页面会根据剩余未知子弹实时计算下一发概率。
+This is a pure static, backend-free companion website for *Buckshot Roulette*. Load your shells, record each live or blank shot in order, and see the next-shell probability update instantly based on the remaining unknown shells.
 
-同时支持游戏中的两种道具：
+It also supports both in-game items:
 
-- **一次性手机**：揭示从当前待击发子弹开始计算的指定位置。
-- **逆转器**：确认后自动反转当前待击发子弹，并同步更新剩余数量或概率。
+- **Disposable Phone**: reveals a shell at a selected position, counted from the current shell.
+- **Inverter**: automatically flips the current shell after confirmation, updating the remaining counts or probability.
 
-项目不保存任何数据，刷新页面后会重新开始。
+No data is saved. Reloading the page starts a fresh session.
 
-## 功能特性
+## Features
 
-- 实弹、空包弹分别选择 `0–10` 发，总数限制为 `1–10` 发。
-- 实时显示下一发实弹与空包弹概率。
-- 子弹顺序可视化，当前待击发子弹高亮显示。
-- 支持逐步撤销击发记录和道具操作。
-- 支持“下一把”，已有记录时二次确认。
-- 一次性手机与逆转器不限使用次数。
-- 中英文界面切换，默认中文。
-- 手机竖屏优先，兼容 320px 窄屏。
-- 本地字体、背景与赞赏码资源，无外部运行时依赖。
-- 支持 `prefers-reduced-motion`，照顾减少动态效果的玩家。
+- Choose live and blank shell counts independently from `0–10`, with a total limit of `1–10`.
+- Real-time live and blank probability for the next shell.
+- Shell-order visualization with the current shell highlighted.
+- Step-by-step undo for shots and item actions.
+- “Next Round” with confirmation when the current round has records.
+- Unlimited use of the disposable phone and inverter.
+- Chinese and English interfaces, with Chinese as the in-app default.
+- Mobile-portrait-first layout, including support for 320px screens.
+- Local fonts, backgrounds, and donation QR codes with no external runtime dependencies.
+- Supports `prefers-reduced-motion`.
 
-## 页面预览
+## Screenshots
 
 <div align="center">
 
-| 选择装填 | 记录与概率 |
+| Loadout | Tracking & Probability |
 | :---: | :---: |
-| ![选择装填](docs/images/setup.png) | ![记录与概率](docs/images/tracker.png) |
+| ![Loadout](docs/images/setup.png) | ![Tracking and probability](docs/images/tracker.png) |
 
 </div>
 
-## 道具规则
+## Item Rules
 
-### 一次性手机
+### Disposable Phone
 
-从**当前待击发子弹**开始数，选择要揭示的位置和子弹类型。揭示不会击发子弹，也不会推进顺序，但会改变后续概率计算。
+Starting from the **current shell**, select the position and shell type you want to reveal. Revealing a shell does not fire it or advance the sequence, but it changes the probability calculation.
 
-例如当前剩余 3 发，选择“剩余第 2 发”，揭示的是当前子弹的下一发。
+For example, with 3 shells remaining, choosing position 2 reveals the shell immediately after the current one.
 
-### 逆转器
+### Inverter
 
-点击逆转器后，只需确认是否逆转：
+After tapping the inverter, simply confirm whether to invert:
 
-- 当前子弹已知时，自动在实弹与空包弹之间切换，并同步调整剩余数量。
-- 当前子弹未知时，按剩余实弹与空包弹数量更新概率；实际击发时再按记录结果结算。
+- If the current shell is known, it automatically switches between live and blank, and the remaining counts are adjusted.
+- If the current shell is unknown, the probability is updated from the remaining live and blank counts. The actual result is settled when the shot is recorded.
 
-逆转器只改变当前待击发子弹，不会击发或推进顺序。
+The inverter only changes the current shell. It does not fire or advance the sequence.
 
-## 概率计算
+## Probability Calculation
 
-概率基于**剩余未知子弹**计算：
+Probability is calculated from the **remaining unknown shells**:
 
-- 当前子弹已被手机或逆转器揭示时，概率为确定的 `100% / 0%`。
-- 当前子弹未知时，按剩余实弹与空包弹数量计算比例。
-- 手机揭示未来子弹后，该子弹会从未知池中移除，从而影响下一发概率。
+- If the current shell has been revealed by the phone or inverter, the probability is a certain `100% / 0%`.
+- Otherwise, the ratio is calculated from the remaining live and blank counts.
+- When the phone reveals a future shell, that shell is removed from the unknown pool, affecting the next-shell probability.
 
-## 本地运行
+## Local Development
 
-项目使用 Node.js 内置模块提供静态文件服务，无需安装依赖。
+The project uses Node.js built-in modules to serve static files. No dependencies need to be installed.
 
 ```bash
 npm run dev
 ```
 
-然后打开：
+Then open:
 
 ```text
 http://localhost:4173
 ```
 
-也可以使用任意静态服务器托管，例如：
+You can also host it with any static server, for example:
 
 ```bash
 npx serve .
 ```
 
-## 运行测试
+## Tests
 
 ```bash
 npm test
 ```
 
-测试覆盖装填限制、击发记录、手机揭示、逆转器、概率计算、撤销状态克隆等核心逻辑。
+Tests cover loadout limits, shot recording, phone reveals, inverter behavior, probability calculations, and state cloning for undo.
 
-## 部署
+## Deployment
 
-本项目是纯静态网站，可部署到：
+This project is a pure static website and can be deployed to:
 
 - GitHub Pages
 - Gitee Pages
 - Cloudflare Pages
 - Vercel
 - Netlify
-- 任意支持静态文件的 Web 服务器
+- Any web server that supports static files
 
-部署时直接发布项目根目录即可，不需要构建步骤。
+Publish the project root directly. No build step is required.
 
-## 目录结构
+## Project Structure
 
 ```text
 .
-├─ assets/               # 背景与视觉资源
-├─ docs/                 # README 截图
+├─ assets/               # Backgrounds and visual assets
+├─ docs/                 # README screenshots
 │  └─ images/
-├─ fonts/                # 本地字体与 OFL 授权文件
-├─ QRCode/               # 支付宝与微信赞赏码
+├─ fonts/                # Local fonts and OFL licenses
+├─ QRCode/               # Alipay and WeChat donation QR codes
 ├─ src/
-│  └─ state.js           # 概率与游戏状态引擎
+│  └─ state.js           # Probability and game-state engine
 ├─ tests/
-│  └─ state.test.js      # 状态引擎测试
-├─ app.js                # 页面交互与国际化
-├─ index.html            # 页面结构
-├─ styles.css            # 视觉、响应式与动效
-├─ server.mjs            # 本地静态服务器
+│  └─ state.test.js      # State-engine tests
+├─ app.js                # Interaction and internationalization
+├─ index.html            # Page structure
+├─ styles.css            # Visuals, responsiveness, and motion
+├─ server.mjs            # Local static server
 └─ package.json
 ```
 
-## 技术栈
+## Tech Stack
 
 - HTML5
 - CSS3
 - Vanilla JavaScript ES Modules
-- Node.js 内置测试框架
-- 无框架、无构建工具、无后端依赖
+- Node.js built-in test runner
+- No framework, build tool, or backend dependency
 
-## 字体授权
+## Font Licenses
 
-项目使用以下免费商用字体，均遵循 SIL Open Font License 1.1：
+The project uses the following free commercial-use fonts, all licensed under the SIL Open Font License 1.1:
 
-- **站酷庆科黄油体 / ZCOOL QingKe HuangYou**：中文标题。
-- **Bebas Neue**：英文标题与数字。
-- **Noto Sans SC**：中文与英文正文。
+- **ZCOOL QingKe HuangYou**: Chinese headings.
+- **Bebas Neue**: English headings and numbers.
+- **Noto Sans SC**: Chinese and English body text.
 
-授权原文位于 `fonts/` 目录。
+The full license texts are located in `fonts/`.
 
-## 常见问题
+## FAQ
 
-### 刷新后会保留记录吗？
+### Are records kept after refreshing?
 
-不会。项目刻意不保存数据，刷新后需要重新装填。
+No. The project intentionally does not save data. Reload the page and load your shells again.
 
-### 可以记录超过 10 发吗？
+### Can I record more than 10 shells?
 
-不可以。页面限制总数为 `1–10` 发。
+No. The total shell count is limited to `1–10`.
 
-### 道具使用次数有限制吗？
+### Are the items limited by use count?
 
-没有。一次性手机和逆转器均可不限次数使用。
+No. The disposable phone and inverter can be used without a limit.
 
-### 支持电脑浏览器吗？
+### Does it work on desktop browsers?
 
-支持，但界面以手机竖屏为主要设计目标。
+Yes, but the interface is designed primarily for mobile portrait screens.
 
-## 免责声明
+## Disclaimer
 
-本项目为非官方玩家辅助工具，与《恶魔轮盘》官方无关。游戏名称、规则及相关素材权利归原开发者所有。
+This is an unofficial player-made companion tool and is not affiliated with the official *Buckshot Roulette*. Game names, rules, and related assets belong to their respective owners.
 
-## 赞赏支持
+## Support
 
-如果这个项目对你有帮助，可以请作者喝一杯咖啡。
+If this project helps you, you can buy the author a coffee.
 
 <div align="center">
 
 <table>
   <tr>
     <td align="center" valign="top">
-      <strong>支付宝赞赏</strong><br /><br />
-      <img src="QRCode/支付宝收款码.jpg" width="220" alt="支付宝赞赏码" />
+      <strong>Alipay</strong><br /><br />
+      <img src="QRCode/支付宝收款码.jpg" width="220" alt="Alipay donation QR code" />
     </td>
     <td align="center" valign="top">
-      <strong>微信赞赏</strong><br /><br />
-      <img src="QRCode/微信赞赏码.jpg" width="220" alt="微信赞赏码" />
+      <strong>WeChat Pay</strong><br /><br />
+      <img src="QRCode/微信赞赏码.jpg" width="220" alt="WeChat Pay donation QR code" />
     </td>
   </tr>
 </table>
 
-<sub>感谢每一位支持本项目的玩家。</sub>
+<sub>Thank you to every player who supports this project.</sub>
 
 </div>
 
