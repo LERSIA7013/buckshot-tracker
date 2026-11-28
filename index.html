@@ -8,7 +8,7 @@
     <meta name="author" content="IRATA开发" />
     <meta name="description" content="恶魔轮盘手机端子弹记录与概率工具" />
     <title>恶魔轮盘 · 子弹记录</title>
-    <link rel="stylesheet" href="./styles.css?v=1.0" />
+    <link rel="stylesheet" href="./styles.css?v=1.2" />
   </head>
   <body>
     <div class="background" aria-hidden="true"></div>
@@ -57,7 +57,7 @@
               <p class="eyebrow">LOAD THE SHOTGUN</p>
               <h2 data-i18n="loadAmmo">装填弹药</h2>
             </div>
-            <span class="limit-badge" data-i18n="maxShells">最多 8 发</span>
+            <span class="limit-badge" data-i18n="maxShells">最多 10 发</span>
           </div>
 
           <div class="count-block">
@@ -152,7 +152,17 @@
               <p class="eyebrow">NEXT SHELL</p>
               <h2 id="probability-title" data-i18n="nextShellProbability">下一发概率</h2>
             </div>
-            <span id="remaining-label" class="remaining-label">剩余 0 发</span>
+            <div id="remaining-label" class="remaining-label" role="group" aria-label="剩余弹药">
+              <span class="remaining-caption" data-i18n="remainingCaption">剩余：</span>
+              <span class="remaining-type live">
+                <span class="shell-icon live" aria-hidden="true"></span>
+                <strong id="remaining-live">0</strong>
+              </span>
+              <span class="remaining-type blank">
+                <span class="shell-icon blank" aria-hidden="true"></span>
+                <strong id="remaining-blank">0</strong>
+              </span>
+            </div>
           </div>
           <div class="probability-values">
             <div class="probability-value live">
@@ -232,6 +242,6 @@
     </main>
 
     <div id="modal-root" class="modal-root" hidden></div>
-    <script type="module" src="./app.js?v=1.0"></script>
+    <script type="module" src="./app.js?v=1.2"></script>
   </body>
 </html>
